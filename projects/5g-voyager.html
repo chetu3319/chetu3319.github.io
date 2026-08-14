@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5G Voyager — Chaitanya Shah</title>
+  <meta name="description" content="AR teleportation demo leveraging 5G streaming and real-time ML human segmentation for AT&T.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="project-page">
+
+  <nav class="nav">
+    <a class="nav-name" href="/">Chaitanya Shah</a>
+    <div class="nav-links">
+      <a href="/#work">Work</a>
+      <a href="/#about">About</a>
+      <a href="https://medium.com/@cheatu3319" target="_blank" rel="noopener">Writing</a>
+      <a class="nav-contact" href="mailto:cheatu1319@gmail.com">Contact</a>
+    </div>
+  </nav>
+
+  <div class="project-hero-visual" style="background: linear-gradient(135deg, #030616 0%, #0F2262 60%, #142E78 100%);"></div>
+
+  <div class="project-page-wrap">
+    <p class="project-eyebrow">AR · Machine Learning · AT&amp;T</p>
+    <h1 class="project-h1">5G Voyager</h1>
+    <p class="project-lead">AR teleportation — users create immersive videos of themselves moving inside high-resolution 3D environments, streamed live over 5G. Real-time human segmentation via deep learning in Unity.</p>
+
+    <div class="meta-bar">
+      <div class="meta-item">
+        <span class="meta-label">Client</span>
+        <span class="meta-value">AT&amp;T</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">ML Engineer · Unity Developer</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Team</span>
+        <span class="meta-value">3 people</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tools</span>
+        <span class="meta-value">Android ARCore · Unity · TensorFlow · TFLite · DeepLab</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Demo</span>
+        <span class="meta-value">Snapdragon Summit 2018, Maui</span>
+      </div>
+    </div>
+
+    <div class="project-body">
+      <p>
+        AR Voyager lets users "teleport" — literally placing themselves inside high-resolution 3D environments streamed over 5G. They can explore in 6-DOF, flip to selfie mode, and record themselves inside the environment. This requires real-time rendering, real-time human segmentation, and video recording — all simultaneously.
+      </p>
+      <p>
+        I was tasked with human segmentation: identifying the person in the camera frame and separating them from the background so they could be composited into the virtual environment. My background in image processing helped me research neural net approaches for semantic segmentation.
+      </p>
+
+      <h3>Segmentation Research Path</h3>
+      <p>
+        The initial hypotheses explored background subtraction via OpenCV, face feature point tracking to generate rough segments, segmentation using depth maps (ruled out — front-facing cameras lacked depth), and finally neural nets for semantic segmentation maps. With Sara Hanson, I integrated the TensorFlow DeepLab model into the Unity Game Engine — a non-trivial engineering challenge given Unity's lack of native TF support at the time.
+      </p>
+      <p>
+        The next step was real-time performance: DeepLab was too heavy. I switched to TFLite (experimental in Unity at the time), worked with Unity engineers to make the integration stable, and then optimized the full pipeline from camera capture to segmented image to hit 30 fps.
+      </p>
+      <p>
+        The project was demoed at Snapdragon Summit 2018 in Maui to a strong response. It was later featured in Mashable's coverage of <a href="https://mashable.com/ad/article/5g-breakthroughs-2019/" target="_blank" rel="noopener">5G breakthroughs in 2019</a>.
+      </p>
+    </div>
+
+    <div class="project-footer-nav">
+      <a class="btn" href="/">← All Work</a>
+      <a class="btn" href="mother-nature.html">Next: Mother Nature →</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-copy">© 2024 Chaitanya Shah</span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
