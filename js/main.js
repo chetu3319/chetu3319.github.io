@@ -136,11 +136,30 @@
   }
 
   /* ============================================================
+     GIF hover — load gif on mouseenter, unload on mouseleave
+     so the animation always restarts from frame 1
+     ============================================================ */
+  function initGifHover() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.project-card.has-gif').forEach(function (card) {
+      var gifEl = card.querySelector('.card-gif');
+      if (!gifEl || !gifEl.dataset.src) return;
+      card.addEventListener('mouseenter', function () {
+        gifEl.src = gifEl.dataset.src;
+      });
+      card.addEventListener('mouseleave', function () {
+        gifEl.src = '';
+      });
+    });
+  }
+
+  /* ============================================================
      Init
      ============================================================ */
   document.addEventListener('DOMContentLoaded', function () {
     initCanvas();
     staggerCards();
     initReveal();
+    initGifHover();
   });
 })();
